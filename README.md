@@ -25,7 +25,7 @@ A client-only Cordis plugin for DeepSeek Harness Web. It adds **Export loaded di
 
 1. Open the right sidebar's new-tab/guide menu and select **Session data diagnostics** for the target Session.
 2. If you need earlier history, click **Load earlier** until the desired range is loaded.
-3. Open that tab's **More (…)** menu and choose **Export loaded diagnostic JSON**. When earlier history remains, the label instead warns **Export loaded JSON (earlier history omitted)**.
+3. Right-click the **Session data diagnostics** tab title at the top of the sidebar and choose **Export loaded diagnostic JSON**. When earlier history remains, the label instead warns **Export loaded JSON (earlier history omitted)**.
 4. The browser downloads `dsh-inspector-<session-id>-r<revision>.json`.
 
 The action reads a fresh snapshot when selected. A notification includes the filename and record count, and warns when earlier history remains unloaded. Empty and unavailable states produce explanatory notices instead of starting a download.
