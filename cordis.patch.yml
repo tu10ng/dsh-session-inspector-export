@@ -1,0 +1,3 @@
+- insert:
+    - id: session-inspector-export
+      name: 'dsh-session-inspector-export'

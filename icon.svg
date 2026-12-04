@@ -1,0 +1,11 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M9 4.5h11l6 6V25a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8.5a4 4 0 0 1 4-4Z" fill="url(#inspector-export-sheet)" fill-opacity="0.28" stroke="#658EFF" stroke-width="2" />
+  <path d="M20 4.5v7h6M10 14.5h8M10 18.5h6" stroke="#658EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M26 20v10m-4-4 4 4 4-4M19 31.5h13" stroke="#3650DE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <defs>
+    <linearGradient id="inspector-export-sheet" x1="7" y1="6" x2="25" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7FC8FC" />
+      <stop offset="1" stop-color="#658EFF" />
+    </linearGradient>
+  </defs>
+</svg>
