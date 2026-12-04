@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Session inspector export",
-    "description": "Adds Export diagnostic JSON to the Session data diagnostics tab menu. Saves the currently loaded event and transient live-chunk records locally; when hasMore is true, earlier history is not included. No data is sent to another service."
+    "description": "Adds Export loaded diagnostic JSON to the Session data diagnostics tab menu. Saves the currently loaded event and transient live-chunk records locally; when hasMore is true, the menu and notice warn that earlier history is omitted. No data is sent to another service."
   }
 }

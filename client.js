@@ -8,17 +8,19 @@ window.__ModuleLoader__.load({
     const ICON_KEY = 'session-inspector-export.download';
     const dictionaries = {
       en: {
-        action: 'Export diagnostic JSON',
-        success: 'Started download with {count} loaded records.',
-        successPartial: 'Started download with {count} loaded records. Earlier history is not included.',
+        action: 'Export loaded diagnostic JSON',
+        actionPartial: 'Export loaded JSON (earlier history omitted)',
+        success: 'Started {filename} with {count} loaded records.',
+        successPartial: 'Started {filename} with {count} loaded records; earlier history is omitted.',
         empty: 'There are no loaded diagnostic records to export.',
         unavailable: 'The diagnostic Session is no longer available. Reopen the tab and try again.',
         failure: 'Could not export diagnostic data. Reopen the Session data diagnostics tab and try again.',
       },
       zh: {
-        action: '导出诊断 JSON',
-        success: '已开始下载，包含 {count} 条已加载记录。',
-        successPartial: '已开始下载，包含 {count} 条已加载记录；未包含更早历史。',
+        action: '导出已加载诊断 JSON',
+        actionPartial: '导出已加载 JSON（不含更早历史）',
+        success: '已开始下载 {filename}，包含 {count} 条已加载记录。',
+        successPartial: '已开始下载 {filename}，包含 {count} 条已加载记录；未包含更早历史。',
         empty: '没有可导出的已加载诊断记录。',
         unavailable: '诊断会话已不可用。请重新打开标签页后重试。',
         failure: '无法导出诊断数据。请重新打开“会话数据诊断”标签页后重试。',
@@ -53,7 +55,7 @@ window.__ModuleLoader__.load({
       return typeof result === 'string' ? result : '';
     }
 
-    /** Capture one exact SessionEventWindow without reading or writing Session history. */
+    /** Export loaded Inspector entries plus revision/hasMore; window.change is not exported. */
     function serializeInspectorSnapshot(sessionId, snapshot, exportedAt = new Date().toISOString()) {
       if (snapshot === null || typeof snapshot !== 'object' || !Array.isArray(snapshot.entries)) {
         throw new TypeError('Invalid SessionEventWindow snapshot');
@@ -115,24 +117,32 @@ window.__ModuleLoader__.load({
           order: 40,
           resolve: ({ sessionId, tab }) => {
             if (tab.kind !== INSPECTOR_KIND) return [];
-            const snapshot = ctx.sessions.binding(sessionId)?.eventSource.getSnapshot();
+            const binding = ctx.sessions.binding(sessionId);
+            if (binding === undefined) return [];
+            const hasMore = binding.eventSource.getSnapshot().hasMore === true;
             return [{
               id: 'export-json',
-              label: t('action'),
+              label: t(hasMore ? 'actionPartial' : 'action'),
               icon: { key: ICON_KEY },
-              disabled: (snapshot?.entries.length ?? 0) === 0,
               failureLabel: t('failure'),
               run: () => {
-                const binding = ctx.sessions.binding(sessionId);
-                if (binding === undefined) throw new Error(t('unavailable'));
+                const currentBinding = ctx.sessions.binding(sessionId);
+                if (currentBinding === undefined) {
+                  ctx.contextMenus.notify(t('unavailable'));
+                  return;
+                }
                 // Read at action time, not menu-open time, so live chunks are current.
-                const current = binding.eventSource.getSnapshot();
-                if (current.entries.length === 0) throw new Error(t('empty'));
+                const current = currentBinding.eventSource.getSnapshot();
+                if (current.entries.length === 0) {
+                  ctx.contextMenus.notify(t('empty'));
+                  return;
+                }
                 const json = serializeInspectorSnapshot(sessionId, current);
                 const filename = `dsh-inspector-${safeFilePart(sessionId)}-r${current.revision}.json`;
                 downloadJson(json, filename);
                 ctx.contextMenus.notify(t(current.hasMore ? 'successPartial' : 'success', {
                   count: current.entries.length,
+                  filename,
                 }), true);
               },
             }];

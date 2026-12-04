@@ -2,7 +2,7 @@
 
 [中文说明](README.zh.md)
 
-A client-only Cordis plugin for DeepSeek Harness Web. It adds **Export diagnostic JSON** to the **Session data diagnostics** tab menu and downloads the same `SessionEventWindow` data that the Inspector displays, including transient assistant stream chunks.
+A client-only Cordis plugin for DeepSeek Harness Web. It adds **Export loaded diagnostic JSON** to the **Session data diagnostics** tab menu and downloads the loaded Inspector entries plus `revision` and `hasMore` metadata, including transient assistant stream chunks.
 
 ## Compatibility
 
@@ -23,12 +23,12 @@ A client-only Cordis plugin for DeepSeek Harness Web. It adds **Export diagnosti
 
 ## Use
 
-1. Open the target Session's **Session data diagnostics** sidebar tab.
+1. Open the right sidebar's new-tab/guide menu and select **Session data diagnostics** for the target Session.
 2. If you need earlier history, click **Load earlier** until the desired range is loaded.
-3. Open that tab's **More (…)** menu and choose **Export diagnostic JSON**.
+3. Open that tab's **More (…)** menu and choose **Export loaded diagnostic JSON**. When earlier history remains, the label instead warns **Export loaded JSON (earlier history omitted)**.
 4. The browser downloads `dsh-inspector-<session-id>-r<revision>.json`.
 
-The action reads a fresh snapshot when selected. A notification reports the number of exported records and warns when earlier history remains unloaded.
+The action reads a fresh snapshot when selected. A notification includes the filename and record count, and warns when earlier history remains unloaded. Empty and unavailable states produce explanatory notices instead of starting a download.
 
 ## Export format
 
@@ -54,7 +54,7 @@ The action reads a fresh snapshot when selected. A notification reports the numb
 
 - Exports only the **currently loaded window**; `hasMore: true` means earlier records are not included.
 - Captures one point-in-time snapshot; the file does not update afterward.
-- Does not export the current filter, expansion state, flattened table rows, or Chat-node object tree.
+- Does not export the window's transient `change` field, current filter, expansion state, flattened table rows, or Chat-node object tree.
 - Is not a Session ZIP, HTTP archive, or HAR capture.
 - Makes no network requests, adds no model input, writes no Session events, and stores no plugin state.
 - Exported content is not redacted and can contain prompts, responses, paths, and other sensitive data.
@@ -67,7 +67,7 @@ npm run check
 npm pack --dry-run
 ```
 
-The tests exercise JSON serialization and menu registration without emulating the running UI.
+The tests exercise JSON serialization, menu registration, and action execution with browser API stubs. They do not establish visual or real-browser download verification.
 
 ## License
 

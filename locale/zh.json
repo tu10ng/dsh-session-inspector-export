@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "会话诊断数据导出",
-    "description": "在“会话数据诊断”标签页菜单中添加“导出诊断 JSON”。在本机保存当前已加载的 event 和 transient 流式分片记录；hasMore 为 true 时不包含更早历史。不会把数据发送到其他服务。"
+    "description": "在“会话数据诊断”标签页菜单中添加“导出已加载诊断 JSON”。在本机保存当前已加载的 event 和 transient 流式分片记录；hasMore 为 true 时，菜单和通知会说明不包含更早历史。不会把数据发送到其他服务。"
   }
 }
